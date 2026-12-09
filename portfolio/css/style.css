@@ -1,8 +1,4 @@
 
-/* ==========================================
-   Portfolio stylesheet — Birhanu Liku
-   ========================================== */
-
 /* ---------- Colour Palette ---------- */
 
 /* Palette
@@ -14,21 +10,38 @@
 
 
 /* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #1f5fa8;
+    --primary-dark: #0b2d55;
+    --accent: hsl(37, 91%, 55%);
+    --text: #22313f;
+    --muted: #5a6b7d;
+    --bg: #f4f6f9;
+    --surface: white;
+    --border: #d5dde8;
+    --overlay: rgba(255, 255, 255, 0.88);
+    --glow: #fff3dc;
+    --space: 1rem;
+    --radius: 0.5rem;
+}
 
 html {
     font-size: 16px;
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #f4f6f9;
-    color: #22313f;
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
     font-family: 'Poppins', Arial, sans-serif;
     font-size: 1rem;
     line-height: 1.6;
 }
-
-
-/* ---------- Headings ---------- */
 
 h1, h2, h3 {
     line-height: 1.2;
@@ -36,7 +49,7 @@ h1, h2, h3 {
 }
 
 h1 {
-    color: #1f5fa8;
+    color: var(--primary);
     font-size: 2.5rem;
     text-align: center;
     font-weight: 700;
@@ -44,454 +57,219 @@ h1 {
 }
 
 h2 {
-    color: rgb(31, 95, 168);
+    color: var(--primary);
     font-size: 1.8rem;
     text-transform: uppercase;
     letter-spacing: 2px;
 }
 
 h3 {
-    color: hsl(212, 69%, 39%);
+    color: var(--primary);
     font-size: 1.2rem;
 }
 
-
-/* ---------- Text and Links ---------- */
-
 a {
-    color: #1f5fa8;
+    color: var(--primary);
     text-decoration: none;
 }
 
-blockquote {
-    font-size: 1.2em;
-    font-style: italic;
-}
+a:link { color: var(--primary); }
+a:visited { color: #6a3fa0; }
+a:hover { color: hsl(37, 91%, 45%); text-decoration: underline; }
+a:active { color: #b03a2e; }
 
-code, pre {
-    font-family: 'Courier New', monospace;
-}
-
-mark {
-    background-color: rgba(245, 166, 35, 0.35);
-}
-
-
-/* ---------- Components ---------- */
-
-.tagline {
-    text-align: center;
-    font-size: 1.2rem;
-    color: #5a6b7d;
-    letter-spacing: 1px;
-}
-
-.btn {
-    background-color: #1f5fa8;
-    color: white;
-    font-family: inherit;
-    font-size: 1rem;
-    border: none;
-    cursor: pointer;
-}
-
-.btn-secondary {
-    background-color: #5a6b7d;
-}
-
-.card {
-    background-color: white;
-}
-
-
-/* ---------- Contact ---------- */
-
-#contact {
-    background-color: #e8eef6;
-}
-
-
-/* ---------- Combinators ---------- */
-
-/* Descendant selector */
-
-nav a {
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.9rem;
-}
-
-/* Child selector */
-
-.card > p {
-    color: #5a6b7d;
-}
-
-/* Adjacent sibling selector */
-
-h2 + p {
-    font-size: 1.1rem;
-}
-
-/* General sibling selector */
-
-legend ~ label {
-    font-weight: 600;
-}
-
-
-  /* LAB 18 — Attribute selector*/
-
-/* ---------- Forms ---------- */
-
-input[type="text"],
-input[type="email"],
-input[type="number"],
-input[type="date"],
-select,
-textarea {
-    border: 2px solid #1f5fa8;
-    font-family: inherit;
-    font-size: 1rem;
-}
-
-/* Abbreviations with tooltips */
-
-abbr[title] {
-    cursor: help;
-    text-decoration: underline dotted;
-}
-
-/* All buttons */
-
-[class*="btn"] {
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* ---------- Link icons ---------- */
-
-a[href^="https"]::after {
-    content: " ↗";
-}
-
-a[href^="mailto"]::before {
-    content: "✉ ";
-}
-
-a[href^="tel"]::before {
-    content: "☎ ";
-}
-
-a[download]::before {
-    content: "↓ ";
-}
-
-/* ---------- Decorated headings ---------- */
-
-h2::before {
-    content: "// ";
-    color: hsl(37, 91%, 55%);
-}
-
-h2 + p::first-line {
-    font-weight: 600;
-}
-
-/* ---------- Link states ---------- */
-
-a:link {
-    color: #1f5fa8;
-}
-
-a:visited {
-    color: #6a3fa0;
-}
-
-a:hover {
-    color: hsl(37, 91%, 45%);
-    text-decoration: underline;
-}
-
-a:active {
-    color: #b03a2e;
-}
-
-/* ---------- Button hover ---------- */
-
-.btn:hover {
-    background-color: #174a84;
-}
-
-.btn-secondary:hover {
-    background-color: #445566;
-}
-
-/* ---------- Positions ---------- */
-
-/* First item in every ordered list */
-
-ol li:first-child {
-    font-weight: 600;
-}
-
-/* Alternating table rows */
-
-tbody tr:nth-child(even) {
-    background-color: #eef2f7;
-}
-
-/* ---------- Your turn ---------- */
-
-/* Hover effect for project cards */
-
-.card:hover {
-    background-color: #eef2f7;
-}
-
-/* Arrow after links to your own HTML pages */
-
-a[href$=".html"]::after {
-    content: " →";
-}
-
-/* LAB 19 — Box Model and Display  */
-
-/* ---------- Reset ---------- */
-
-* {
-    box-sizing: border-box;
-}
-
-/* ---------- Base ---------- */
-
-/* Add margin: 0 to your existing body rule */
-body {
-    margin: 0;
-}
-
-/* ---------- Layout ---------- */
-
-main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 1rem;
-}
+blockquote { font-size: 1.2em; font-style: italic; }
+code, pre { font-family: 'Courier New', monospace; }
+mark { background-color: rgba(245, 166, 35, 0.35); color: var(--text); }
 
 header {
-    text-align: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
     padding: 2rem 1rem;
+    color: white;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px), linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background-size: 18px 18px, cover;
 }
 
-footer {
+header h1 { color: white; text-align: left; margin: 0 0 0.5rem; }
+header .tagline { color: rgba(255, 255, 255, 0.85); text-align: left; }
+#logo, header img { display: block; margin: 0; }
+header img { border: 4px solid white; border-radius: 50%; object-fit: cover; }
+.hero-text { max-width: 520px; animation: fadeUp 0.8s ease-out 0.2s both; }
+.hero-text h1, .hero-text .tagline { text-align: left; }
+.tagline { font-size: 1.2rem; letter-spacing: 1px; color: var(--muted); }
+.simple-header { flex-direction: column; gap: 0.5rem; text-align: center; }
+.simple-header h1 { text-align: center; }
+
+body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    background-color: var(--primary-dark);
     text-align: center;
-    padding: 1.5rem 1rem;
-    margin-top: 3rem;
+    padding: 0.5rem;
 }
-
-/* ---------- Images and Logo ---------- */
-
-#logo,
-header img {
-    display: block;
-    margin: 0 auto 1rem;
-}
-
-header img {
-    border: 4px solid white;
-    border-radius: 50%;
-}
-
-/* ---------- Navigation ---------- */
 
 nav a {
     display: inline-block;
     padding: 0.5rem 1rem;
     margin: 0.25rem;
-    border: 2px solid #1f5fa8;
+    border: 2px solid var(--primary);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* ---------- Skill Labels ---------- */
+nav a:link, nav a:visited { color: white; }
+nav a:hover { background-color: rgba(255, 255, 255, 0.15); color: white; }
 
-label[for^="lvl"] {
-    display: inline-block;
-    width: 7rem;
-}
-
-/* ---------- Sections and Aside ---------- */
-
-section,
-aside {
-    margin: 2rem 0;
-    padding: 1.5rem;
-}
-
-aside {
-    border-left: 6px solid hsl(37, 91%, 55%);
-}
-
-/* ---------- Project Cards ---------- */
-
-.card {
-    padding: 1rem 1.5rem;
-    margin: 1rem 0;
-    border: 1px solid #d5dde8;
-}
-
-/* ---------- Images and Videos ---------- */
-
-.card img,
-video {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-
-iframe {
-    display: block;
-    max-width: 100%;
-}
-
-/* ---------- Buttons ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 0 var(--space); }
+section, aside { margin: 2rem 0; padding: 1.5rem; }
+aside { border-left: 6px solid var(--accent); background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%); }
+#contact { background-image: linear-gradient(var(--overlay), var(--overlay)), url('../images/contact-bg.jpg'); background-size: cover; background-position: center; background-attachment: fixed; }
 
 .btn {
     padding: 0.6rem 1.2rem;
     margin: 0.5rem 0.25rem 0 0;
+    background-image: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    background-color: var(--primary);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
 }
+.btn:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+.btn-secondary { background-color: var(--muted); background-image: none; }
+.btn-secondary:hover { background-color: #445566; }
+header .btn { background-image: none; background-color: var(--accent); color: #22313f; }
 
-/* ---------- Forms ---------- */
-
-fieldset {
-    margin: 0 0 1rem;
-    padding: 1rem;
-    border: 2px solid #d5dde8;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="number"],
-input[type="date"],
-select,
-textarea {
-    padding: 0.4rem;
-}
-
-/* ---------- Tables ---------- */
-
-table {
-    border-collapse: collapse;
+.card {
+    position: relative;
+    overflow: auto;
     margin: 1rem 0;
-    background-color: white;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+.card h3, .card details { clear: both; }
+.card > p { color: var(--muted); }
+.card img { display: block; max-width: 100%; height: auto; opacity: 0.85; transition: opacity 0.3s ease; }
+.card:hover img { opacity: 1; }
+@media (hover: hover) {
+    .card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); background-color: var(--surface); }
 }
 
-th,
-td {
-    border: 1px solid #c5d0de;
-    padding: 0.5rem 0.75rem;
-}
+.project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.project-grid .card { margin: 0; }
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; row-gap: 1rem; }
+.skills-grid > div { min-width: 0; }
 
-caption {
-    font-weight: 600;
-    padding: 0.5rem;
-}
-
-/* ---------- Lists ---------- */
-
-ul ul {
-    list-style-type: square;
-}
-
-
-/*  LAB 20 — Backgrounds, gradients and opacity */
-
-
-/* ---------- Header: dotted blue gradient ---------- */
-
-header {
-    background-image:
-        radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
-        linear-gradient(135deg, #1f5fa8, #0b2d55);
-
-    background-size: 18px 18px, cover;
-    color: white;
-}
-
-/* ---------- Header text and navigation ---------- */
-
-header h1 {
-    color: white;
-}
-
-header .tagline {
-    color: rgba(255, 255, 255, 0.85);
-}
-
-header nav a:link,
-header nav a:visited {
-    color: white;
-    border-color: rgba(255, 255, 255, 0.6);
-}
-
-header nav a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-}
-
-/* ---------- Header button ---------- */
-
-header .btn {
-    background-image: none;
-    background-color: hsl(37, 91%, 55%);
+.screenshot { float: left; width: 45%; margin: 0 1.5rem 1rem 0; }
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background-color: var(--accent);
     color: #22313f;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    animation: pulse 1.5s ease-in-out infinite;
 }
 
-/* ---------- Contact background ---------- */
+pre { background-color: #22313f; color: #e4e9f0; padding: 1rem; overflow: auto; border-radius: var(--radius); }
+iframe, img, video { max-width: 100%; }
+img { height: auto; }
 
-#contact {
-    background-image:
-        linear-gradient(
-            rgba(255, 255, 255, 0.88),
-            rgba(255, 255, 255, 0.88)
-        ),
-        url("../images/contact-bg.jpg");
+.contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.contact-links p { margin: 0; padding: 0.4rem 0.8rem; background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+label[for^='lvl'] { display: inline-block; width: 7rem; }
+input[type='text'], input[type='email'], input[type='number'], input[type='date'], select, textarea { border: 2px solid var(--primary); padding: 0.4rem; font-family: inherit; font-size: 1rem; background-color: var(--surface); color: var(--text); max-width: 100%; }
+fieldset { margin: 0 0 1rem; padding: 1rem; border: 2px solid var(--border); min-width: 0; }
+legend ~ label { font-weight: 600; }
+
+.table-wrap { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; margin: 1rem 0; background-color: var(--surface); }
+th, td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; }
+caption { font-weight: 600; padding: 0.5rem; }
+tbody tr:nth-child(even) { background-color: var(--bg); }
+ul ul { list-style-type: square; }
+h2 + p { font-size: 1.1rem; }
+h2 + p::first-line { font-weight: 600; }
+h2::before { content: '// '; color: var(--accent); }
+abbr[title] { cursor: help; text-decoration: underline dotted; }
+a[href^='https']::after { content: ' ↗'; }
+a[href^='mailto']::before { content: '✉ '; }
+a[href^='tel']::before { content: '☎ '; }
+a[download]::before { content: '↓ '; }
+a[href$='.html']::after { content: ' →'; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 1.5rem 1rem; margin-top: 3rem; background-color: #22313f; color: rgba(255, 255, 255, 0.8); }
+footer p { margin: 0.25rem 0; }
+footer a { color: white; }
+dialog::backdrop { background-color: rgba(11, 45, 85, 0.6); }
+
+.back-to-top { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 100; background-color: var(--accent); color: #22313f; padding: 0.5rem 1rem; font-weight: 600; border-radius: var(--radius); }
+
+.thanks-page { position: relative; min-height: 60vh; }
+.thanks-box { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 420px; padding: 2rem; background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+#logo { animation: spin 1s ease-out; }
+
+@media (max-width: 900px) {
+    .project-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ---------- Quote radial glow ---------- */
-
-aside {
-    background-image:
-        radial-gradient(circle at top left, #fff3dc, white 70%);
+@media (max-width: 600px) {
+    header { flex-direction: column; }
+    .hero-text, .hero-text h1, .hero-text .tagline { text-align: center; }
+    h1 { font-size: 2rem; }
+    .project-grid, .skills-grid { grid-template-columns: 1fr; }
+    .screenshot { float: none; width: 100%; margin: 0 0 1rem; }
+    section, aside { padding: 1rem; }
+    nav a { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+    footer { flex-direction: column; }
+    .thanks-box { position: relative; top: auto; left: auto; transform: none; margin: 2rem auto; }
 }
 
-/* ---------- Footer ---------- */
-
-footer {
-    background-color: #22313f;
-    color: rgba(255, 255, 255, 0.8);
+@media (pointer: coarse) {
+    .btn, nav a { min-height: 44px; }
 }
 
-/* ---------- Dialog backdrop ---------- */
-
-dialog::backdrop {
-    background-color: rgba(11, 45, 85, 0.6);
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary: #6ea8ff;
+        --text: #e4e9f0;
+        --muted: #a9b6c6;
+        --bg: #0f1722;
+        --surface: #1b2635;
+        --border: #2c3a4d;
+        --overlay: rgba(15, 23, 34, 0.9);
+        --glow: #3a2e17;
+    }
 }
 
-/* ---------- Project image opacity ---------- */
-
-.card img {
-    opacity: 0.85;
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
-.card:hover img {
-    opacity: 1;
-}
-
-/* ---------- Button gradient experiment ---------- */
-
-.btn {
-    background-image:
-        linear-gradient(135deg, #1f5fa8, #0b2d55);
-}
